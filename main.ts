@@ -14,6 +14,8 @@ export function validateEntry(line: string): string[] {
   }
   if (line.includes("\n")) problems.push("must be exactly one line");
   if (line !== line.trim()) problems.push("must not have surrounding whitespace");
+  if (/ {2,}/.test(line)) problems.push("must not contain double spaces");
+  if (!/[.!?]$/.test(line)) problems.push("must end with sentence punctuation");
   return problems;
 }
 
